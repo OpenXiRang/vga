@@ -1,0 +1,81 @@
+ip: vga
+contract: { aw: 12, dw: 32 }
+base: 0x10021000
+size: 0x1000
+regs:
+  - name: crtc_idx
+    offset: 0x000
+    desc: VGA CRTC index selector
+    fields: [{ name: val, bits: "7:0", sw: rw, hw: r, reset: 0 }]
+  - name: crtc_data
+    offset: 0x004
+    desc: VGA CRTC data register
+    fields: [{ name: val, bits: "7:0", sw: w, hw: na, reset: 0 }]
+  - name: crtc_rdata
+    offset: 0x008
+    desc: VGA CRTC indexed readback
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: dac_idx
+    offset: 0x010
+    desc: Palette DAC entry index
+    fields: [{ name: val, bits: "7:0", sw: rw, hw: r, reset: 0 }]
+  - name: dac_data
+    offset: 0x014
+    desc: Palette DAC RGB entry write
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: irq_en
+    offset: 0x020
+    desc: VSync / scanout IRQ enable bit 0
+    fields: [{ name: en, bits: "0:0", sw: rw, hw: r, reset: 0 }]
+  - name: irq_sts
+    offset: 0x024
+    desc: Pending display IRQ bit 0
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: irq_clr
+    offset: 0x028
+    desc: Display IRQ clear W1C
+    fields: [{ name: val, width: 32, sw: w, hw: na, reset: 0 }]
+  - name: scanout_go
+    offset: 0x040
+    desc: Trigger VSync / VirtIO-GPU scanout flush
+    fields: [{ name: val, width: 32, sw: w, hw: na, reset: 0 }]
+  - name: vsync_cnt
+    offset: 0x044
+    desc: Completed scanout / VSync frame counter
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: vbe_id
+    offset: 0x100
+    desc: Bochs VBE Dispi ID (0xB0C5)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: vbe_xres
+    offset: 0x104
+    desc: Horizontal resolution
+    fields: [{ name: val, bits: "15:0", sw: rw, hw: r, reset: 640 }]
+  - name: vbe_yres
+    offset: 0x108
+    desc: Vertical resolution
+    fields: [{ name: val, bits: "15:0", sw: rw, hw: r, reset: 480 }]
+  - name: vbe_bpp
+    offset: 0x10C
+    desc: Bits per pixel (8/16/24/32)
+    fields: [{ name: val, bits: "7:0", sw: rw, hw: r, reset: 32 }]
+  - name: vbe_enable
+    offset: 0x110
+    desc: VBE Dispi enable flags (bit0 EN, bit6 LFB)
+    fields: [{ name: val, bits: "15:0", sw: rw, hw: r, reset: 0 }]
+  - name: vbe_bank
+    offset: 0x114
+    desc: Framebuffer 64-word bank selector
+    fields: [{ name: val, bits: "3:0", sw: rw, hw: r, reset: 0 }]
+  - name: arch_id
+    offset: 0xFF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0xFF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0xFFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]

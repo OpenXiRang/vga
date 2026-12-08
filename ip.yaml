@@ -1,0 +1,60 @@
+name: vga
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: vga-xirang-bsv
+  display_name: Bochs VBE VGA and Scanout Controller
+  summary: Bochs VBE Dispi VGA controller with CRTC/DAC registers, banked framebuffer RAM, scanout trigger, and VSync IRQ.
+  category: media
+  subcategories:
+  - vga
+  - display
+  ip_family: vga
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 12
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  fbWords:
+    type: int
+    default: 64
+    range:
+    - 64
+    - 128
+    desc: On-chip framebuffer aperture size in 32-bit pixels
+features:
+  profile:
+    type: choice
+    values:
+    - bochs_vbe
+    - virtio_gpu
+    default: bochs_vbe
+    desc: Display register profile (Bochs VBE or VirtIO-GPU scanout)
+test:
+  extra:
+  - fbWords: 128
+    profile: virtio_gpu
+  - fbWords: 64
+    profile: bochs_vbe
+emit:
+- kind: bsv
+  package: Vga
+  module: mkVga
+  config_type: VgaCfg
+  interface: VgaIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
